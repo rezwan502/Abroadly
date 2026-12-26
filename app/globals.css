@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Abroadly Light Theme Tokens */
+  --color-light-primary: #005454;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #0d6e6e;
+  --color-light-on-primary-container: #9dedec;
+  --color-light-secondary: #9b4500;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #ffede5;
+  --color-light-on-secondary-container: #532200;
+  --color-light-tertiary: #3c30c4;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #e3dfff;
+  --color-light-on-tertiary-container: #1f00a4;
+  --color-light-success: #146c2e;
+  --color-light-on-success: #ffffff;
+  --color-light-success-container: #e6f4ea;
+  --color-light-on-success-container: #0d471e;
+  --color-light-info: #1a56db;
+  --color-light-on-info: #ffffff;
+  --color-light-info-container: #ebf2ff;
+  --color-light-on-info-container: #103a96;
+  --color-light-warning: #8f4f00;
+  --color-light-on-warning: #ffffff;
+  --color-light-warning-container: #fef3c7;
+  --color-light-on-warning-container: #5c3200;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #f7faf9;
+  --color-light-on-background: #181c1c;
+  --color-light-surface: #f7faf9;
+  --color-light-surface-dim: #d7dbda;
+  --color-light-surface-bright: #f7faf9;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f1f4f3;
+  --color-light-surface-container: #ebeeee;
+  --color-light-surface-container-high: #e6e9e8;
+  --color-light-surface-container-highest: #e0e3e2;
+  --color-light-on-surface: #181c1c;
+  --color-light-surface-variant: #dae5e4;
+  --color-light-on-surface-variant: #3e4948;
+  --color-light-outline: #6e7979;
+  --color-light-outline-variant: #bec9c8;
+  --color-light-inverse-surface: #2d3131;
+  --color-light-inverse-on-surface: #eef1f0;
+  --color-light-inverse-primary: #84d4d3;
+  --color-light-shadow: #000000;
+  --color-light-scrim: #000000;
+
+  /* Abroadly Dark Theme Tokens */
+  --color-dark-primary: #84d4d3;
+  --color-dark-on-primary: #003737;
+  --color-dark-primary-container: #0d6e6e;
+  --color-dark-on-primary-container: #9dedec;
+  --color-dark-secondary: #ffb68e;
+  --color-dark-on-secondary: #532200;
+  --color-dark-secondary-container: #5e2b00;
+  --color-dark-on-secondary-container: #ffe2d5;
+  --color-dark-tertiary: #c3c0ff;
+  --color-dark-on-tertiary: #1f00a4;
+  --color-dark-tertiary-container: #372abf;
+  --color-dark-on-tertiary-container: #e3dfff;
+  --color-dark-success: #81c995;
+  --color-dark-on-success: #0a3818;
+  --color-dark-success-container: #134e27;
+  --color-dark-on-success-container: #ceead6;
+  --color-dark-info: #93c5fd;
+  --color-dark-on-info: #0c2d6b;
+  --color-dark-info-container: #173d82;
+  --color-dark-on-info-container: #dbeafe;
+  --color-dark-warning: #fcd34d;
+  --color-dark-on-warning: #452600;
+  --color-dark-warning-container: #5c3500;
+  --color-dark-on-warning-container: #fef3c7;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #101414;
+  --color-dark-on-background: #e0e3e2;
+  --color-dark-surface: #101414;
+  --color-dark-surface-dim: #101414;
+  --color-dark-surface-bright: #363a3a;
+  --color-dark-surface-container-lowest: #0b0f0f;
+  --color-dark-surface-container-low: #181c1c;
+  --color-dark-surface-container: #1c2020;
+  --color-dark-surface-container-high: #272b2b;
+  --color-dark-surface-container-highest: #313635;
+  --color-dark-on-surface: #e0e3e2;
+  --color-dark-surface-variant: #3e4948;
+  --color-dark-on-surface-variant: #bec9c8;
+  --color-dark-outline: #889392;
+  --color-dark-outline-variant: #3e4948;
+  --color-dark-inverse-surface: #e0e3e2;
+  --color-dark-inverse-on-surface: #2d3131;
+  --color-dark-inverse-primary: #016a6a;
+  --color-dark-shadow: #000000;
+  --color-dark-scrim: #000000;
+
+  /* Typography */
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-headline: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-title: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-label: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-mono: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  html {
+    background-color: #f7faf9;
+    color: #181c1c;
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  html.dark {
+    background-color: #101414;
+    color: #e0e3e2;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
