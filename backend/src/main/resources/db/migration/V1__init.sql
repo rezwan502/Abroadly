@@ -1,6 +1,5 @@
 CREATE TABLE IF NOT EXISTS owner_profile (
     id              INT PRIMARY KEY CHECK (id = 1),
-    google_sub      VARCHAR(128) NOT NULL UNIQUE,
     email           VARCHAR(255) NOT NULL UNIQUE,
     name            VARCHAR(120) NOT NULL,
     initials        VARCHAR(4)   NOT NULL,

@@ -1,0 +1,17 @@
+# Local secrets — NEVER commit to Git
+.env
+.env.*
+!.env.example
+
+# Maven / Java build outputs
+target/
+*.class
+*.jar
+*.war
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log

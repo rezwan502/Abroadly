@@ -15,7 +15,7 @@
     <artifactId>abroadly-backend</artifactId>
     <version>1.0.0</version>
     <name>Abroadly Backend</name>
-    <description>Multi-user hardened REST API for Abroadly study abroad planner</description>
+    <description>Single-owner hardened REST API for Abroadly study abroad planner</description>
 
     <properties>
         <java.version>21</java.version>
@@ -59,7 +59,7 @@
             <artifactId>flyway-database-postgresql</artifactId>
         </dependency>
 
-        <!-- Google ID token JWKS verification + HS256 JWT signing -->
+        <!-- HS256 JWT session signing & verification -->
         <dependency>
             <groupId>com.nimbusds</groupId>
             <artifactId>nimbus-jose-jwt</artifactId>

@@ -38,7 +38,6 @@ const RAW_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? '').trim().replace(/\/
 
 export const API_BASE_URL = RAW_BASE;
 export const IS_API_MODE = RAW_BASE.length > 0;
-export const GOOGLE_CLIENT_ID = (process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '').trim();
 
 export class ApiClientError extends Error {
   status: number;

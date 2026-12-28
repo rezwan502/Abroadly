@@ -4,7 +4,6 @@ import com.abroadly.dto.Dtos.*;
 import com.abroadly.entity.*;
 import com.abroadly.exception.ApiException;
 import com.abroadly.repository.*;
-import com.abroadly.security.GoogleTokenVerifier.GoogleIdentity;
 import com.abroadly.storage.FileStorageService;
 import com.abroadly.storage.FileValidationUtil;
 import com.abroadly.storage.FileValidationUtil.ValidatedUpload;
@@ -66,9 +65,9 @@ public class WorkspaceService {
         this.objectMapper = objectMapper;
     }
 
-    // ---- Owner Profile / Google Login ----
+    // ---- Owner Profile / Password Login ----
     @Transactional
-    public OwnerProfileEntity upsertOwner(GoogleIdentity identity) {
+    public OwnerProfileEntity recordOwnerLogin(String email, String name) {
         Instant now = Instant.now();
         OwnerProfileEntity owner = ownerRepo.findById(OwnerProfileEntity.SINGLETON_ID)
                 .orElseGet(() -> {
@@ -78,11 +77,9 @@ public class WorkspaceService {
                     created.setCreatedAt(now);
                     return created;
                 });
-        owner.setGoogleSub(identity.sub());
-        owner.setEmail(identity.email());
-        owner.setName(identity.name());
-        owner.setInitials(computeInitials(identity.name()));
-        owner.setPictureUrl(identity.pictureUrl());
+        owner.setEmail(email);
+        owner.setName(name);
+        owner.setInitials(computeInitials(name));
         owner.setLastLoginAt(now);
         return ownerRepo.save(owner);
     }

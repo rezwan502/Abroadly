@@ -15,9 +15,6 @@ public class OwnerProfileEntity {
     @Id
     private Integer id = SINGLETON_ID;
 
-    @Column(name = "google_sub", nullable = false, unique = true, length = 128)
-    private String googleSub;
-
     @Column(nullable = false, unique = true, length = 255)
     private String email;
 
@@ -41,8 +38,6 @@ public class OwnerProfileEntity {
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
-    public String getGoogleSub() { return googleSub; }
-    public void setGoogleSub(String googleSub) { this.googleSub = googleSub; }
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
     public String getName() { return name; }

@@ -17,8 +17,9 @@ public final class Dtos {
     private Dtos() {}
 
     // ---- Auth ----
-    public record GoogleAuthRequest(
-            @NotBlank @Size(max = 8192) String idToken
+    public record LoginRequest(
+            @NotBlank @Email @Size(max = 255) String email,
+            @NotBlank @Size(max = 256) String password
     ) {}
 
     public record UserProfileDto(

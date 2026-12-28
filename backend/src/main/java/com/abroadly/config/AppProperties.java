@@ -11,8 +11,9 @@ public record AppProperties(
         String jwtSecret,
         String jwtIssuer,
         long jwtTtlMinutes,
-        String googleClientId,
         String ownerEmail,
+        String ownerPasswordHash,
+        String ownerName,
         String allowedOrigins,
         String storageMode,
         String supabaseUrl,
@@ -34,5 +35,14 @@ public record AppProperties(
             return "";
         }
         return ownerEmail.trim().toLowerCase(Locale.ROOT);
+    }
+
+    public String resolvedOwnerName() {
+        if (ownerName != null && !ownerName.isBlank()) {
+            return ownerName.trim();
+        }
+        String email = normalizedOwnerEmail();
+        int at = email.indexOf('@');
+        return at > 0 ? email.substring(0, at) : "Owner";
     }
 }

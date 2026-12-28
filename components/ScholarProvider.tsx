@@ -165,7 +165,7 @@ export function ScholarProvider({ children }: { children: React.ReactNode }) {
     tokenRef.current = null;
     setAccessToken(null);
     setJustSignedOut(false);
-    setAuthError('Your session expired. Please sign in with Google again.');
+    setAuthError('Your session expired. Please sign in again.');
   }, []);
 
   // Hydrate theme (and local preview data when backend URL is not configured)
@@ -233,14 +233,14 @@ export function ScholarProvider({ children }: { children: React.ReactNode }) {
     }
   }, [data, hydrated]);
 
-  const handleGoogleCredential = useCallback(
-    async (idToken: string) => {
+  const handleLogin = useCallback(
+    async (email: string, password: string) => {
       setAuthLoading(true);
       setAuthError('');
       try {
-        const auth = await apiRequest<AuthResponse>('/auth/google', {
+        const auth = await apiRequest<AuthResponse>('/auth/login', {
           method: 'POST',
-          body: { idToken },
+          body: { email, password },
         });
         tokenRef.current = auth.accessToken;
         setAccessToken(auth.accessToken);
@@ -254,7 +254,7 @@ export function ScholarProvider({ children }: { children: React.ReactNode }) {
       } catch (err) {
         setAccessToken(null);
         tokenRef.current = null;
-        setAuthError(err instanceof Error ? err.message : 'Google sign-in failed.');
+        setAuthError(err instanceof Error ? err.message : 'Sign-in failed.');
       } finally {
         setAuthLoading(false);
       }
@@ -915,7 +915,7 @@ export function ScholarProvider({ children }: { children: React.ReactNode }) {
       <GoogleSignInScreen
         isApiMode={IS_API_MODE}
         justSignedOut={justSignedOut}
-        onCredential={handleGoogleCredential}
+        onLogin={handleLogin}
         onContinuePreview={IS_API_MODE ? undefined : continuePreview}
         error={authError}
         loading={authLoading}
