@@ -3,7 +3,7 @@
 Hardened **single-owner** Spring Boot 3.4 (Java 21) REST API with **owner Email + BCrypt Password Sign-In** (no Google Cloud Console setup needed!), simple PostgreSQL schema (Flyway migrations), rate limiting, and safe file upload/download.
 
 ## Security Protections Included
-- **No Plain-Text Passwords in Code or Git:** Your email and **one-way BCrypt password hash** (`OWNER_PASSWORD_HASH`) live strictly in **`.env` (listed in `.gitignore`)** locally, or in **Render/Koyeb Environment Variables** in production. Even if someone views the hash, it cannot be decoded back to your password.
+- **No Passwords in Code or Git:** Your email and password (`OWNER_PASSWORD`) live strictly in **`.env` (ignored by Git)** or **IntelliJ/Render/Koyeb Environment Variables**, and the server BCrypt-hashes it in memory at startup. *(Optionally, you can pass a pre-generated BCrypt hash via `OWNER_PASSWORD_HASH` instead.)*
 - **Constant-Time Verification & Rate Limiting:** Email comparison uses constant-time byte matching, password verification always runs BCrypt (cost 12) to prevent timing leaks, wrong credentials return the same generic error (`Invalid email or password.`), and `/api/v1/auth/**` is limited to **10 requests/min per IP**.
 - **Short-lived Stateless Sessions:** Backend issues signed `HS256` JWTs (requiring a 32+ byte random `JWT_SECRET`) bound to `OWNER_EMAIL`. The Next.js frontend keeps the token in **React memory only** (never in `localStorage` or `sessionStorage`).
 - **Simple Single-Owner Database:** Clean tables with singleton `owner_profile` row (`CHECK (id = 1)`).
@@ -11,29 +11,15 @@ Hardened **single-owner** Spring Boot 3.4 (Java 21) REST API with **owner Email 
 - **Hardened File Uploads:** Extension allowlist, **magic-byte file signature checks**, 15 MB cap, UUID storage keys (`uploads/<uuid>.<ext>`), sanitized download filenames, `Content-Disposition: attachment`, and `X-Content-Type-Options: nosniff`.
 - **URL Validation & Headers:** Dynamic links only accept `http://` or `https://`; strict CORS allowlist (no wildcards), CSP/HSTS/Frame-Deny headers, and generic error responses with no stack traces.
 
-## Step 1: Generate Your Secrets (One-Time)
+## Step 1: Generate `JWT_SECRET` (One-Time)
 
-1. **Generate `JWT_SECRET` (48 random bytes):**
-   ```bash
-   openssl rand -base64 48
-   ```
+```bash
+openssl rand -base64 48
+```
 
-2. **Generate `OWNER_PASSWORD_HASH` (one-way BCrypt hash of your chosen strong password):**
-   - **Using Node.js:**
-     ```bash
-     node -e "console.log(require('bcryptjs').hashSync('YOUR_STRONG_PASSWORD', 12))"
-     ```
-     *(If `bcryptjs` isn't installed globally, run `npx -y bcryptjs` or use Python below.)*
-   - **Using Python:**
-     ```bash
-     python3 -c "import bcrypt; print(bcrypt.hashpw(b'YOUR_STRONG_PASSWORD', bcrypt.gensalt(12)).decode())"
-     ```
-   - **Using Apache `htpasswd`:**
-     ```bash
-     htpasswd -nbBC 12 "" "YOUR_STRONG_PASSWORD" | tr -d ':\n'
-     ```
+Then pick any strong password and set it as `OWNER_PASSWORD` directly inside IntelliJ / Render Environment Variables — **never commit your real `.env` file to Git** (already blocked by `.gitignore` and `backend/.gitignore`).
 
-Keep the resulting `$2a$...` or `$2b$...` hash in `OWNER_PASSWORD_HASH` — **never commit your real `.env` file to Git** (already blocked by `.gitignore` and `backend/.gitignore`).
+*(Optional: If you prefer storing a pre-hashed BCrypt string in `OWNER_PASSWORD_HASH` instead of `OWNER_PASSWORD`, generate it with `htpasswd -nbBC 12 "" "YOUR_PASSWORD" | tr -d ':\n'`.)*
 
 ## Step 2: Free Hosting ($0)
 

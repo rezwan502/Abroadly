@@ -25,17 +25,29 @@ public class OwnerCredentialsVerifier {
 
     public OwnerCredentialsVerifier(AppProperties props) {
         this.ownerEmail = props.normalizedOwnerEmail();
-        this.ownerPasswordHash = props.ownerPasswordHash() == null ? "" : props.ownerPasswordHash().trim();
         this.ownerName = props.resolvedOwnerName();
 
         if (this.ownerEmail.isEmpty() || !this.ownerEmail.contains("@")) {
             throw new IllegalStateException("OWNER_EMAIL environment variable must be configured.");
         }
-        if (this.ownerPasswordHash.isEmpty() || !this.ownerPasswordHash.startsWith("$2")) {
+
+        String rawHash = props.ownerPasswordHash() == null ? "" : props.ownerPasswordHash().trim();
+        String rawPass = props.ownerPassword() == null ? "" : props.ownerPassword();
+
+        if (!rawHash.isEmpty()) {
+            if (!rawHash.startsWith("$2")) {
+                throw new IllegalStateException("OWNER_PASSWORD_HASH must be a valid BCrypt hash.");
+            }
+            this.ownerPasswordHash = rawHash;
+        } else if (!rawPass.isEmpty()) {
+            // Hash env-provided password in memory at startup so comparisons stay BCrypt-safe
+            this.ownerPasswordHash = encoder.encode(rawPass);
+        } else {
             throw new IllegalStateException(
-                    "OWNER_PASSWORD_HASH environment variable must be a valid BCrypt hash."
+                    "Set OWNER_PASSWORD (or OWNER_PASSWORD_HASH) in environment variables."
             );
         }
+
         this.ownerEmailBytes = this.ownerEmail.getBytes(StandardCharsets.UTF_8);
         this.timingSafeDummyHash = encoder.encode("invalid-timing-probe-placeholder");
     }

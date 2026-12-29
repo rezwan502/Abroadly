@@ -52,7 +52,8 @@ app:
   jwt-issuer: abroadly-api
   jwt-ttl-minutes: ${JWT_TTL_MINUTES:60}
   owner-email: ${OWNER_EMAIL}
-  owner-password-hash: ${OWNER_PASSWORD_HASH}
+  owner-password: ${OWNER_PASSWORD:}
+  owner-password-hash: ${OWNER_PASSWORD_HASH:}
   owner-name: ${OWNER_NAME:Owner}
   allowed-origins: ${APP_ALLOWED_ORIGINS:http://localhost:3000}
   storage-mode: ${STORAGE_MODE:database}

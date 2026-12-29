@@ -12,6 +12,7 @@ public record AppProperties(
         String jwtIssuer,
         long jwtTtlMinutes,
         String ownerEmail,
+        String ownerPassword,
         String ownerPasswordHash,
         String ownerName,
         String allowedOrigins,
